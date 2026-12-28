@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>วงล้อสุ่ม | คะแนนแยกกลุ่ม-บุคคล</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Android 17 Material You (Material 3 Expressive) Tonal Palette */
+            --md-primary: #006A60;
+            --md-on-primary: #FFFFFF;
+            --md-primary-container: #9EF2E4;
+            --md-on-primary-container: #00201C;
+
+            --md-secondary: #4A635E;
+            --md-on-secondary: #FFFFFF;
+            --md-secondary-container: #CCE8E2;
+            --md-on-secondary-container: #06201C;
+
+            --md-tertiary: #9A4522;
+            --md-on-tertiary: #FFFFFF;
+            --md-tertiary-container: #FFDBCD;
+            --md-on-tertiary-container: #370E00;
+
+            --md-error: #BA1A1A;
+            --md-on-error: #FFFFFF;
+            --md-error-container: #FFDAD6;
+            --md-on-error-container: #410002;
+
+            --md-surface: #F4FBF8;
+            --md-surface-container-lowest: #FFFFFF;
+            --md-surface-container-low: #EEF5F2;
+            --md-surface-container: #E8EFEC;
+            --md-surface-container-high: #E2EAE7;
+            --md-surface-container-highest: #DCE4E1;
+
+            --md-on-surface: #171D1B;
+            --md-on-surface-variant: #3F4946;
+            --md-outline: #6F7976;
+            --md-outline-variant: #BFC9C5;
+
+            --md-radius-sm: 12px;
+            --md-radius-md: 20px;
+            --md-radius-lg: 28px;
+            --md-radius-xl: 36px;
+            --md-radius-pill: 9999px;
+
+            --md-ease-expressive: cubic-bezier(0.2, 0.0, 0, 1.0);
+            --md-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+            --font-sans: 'Plus Jakarta Sans', 'Noto Sans Thai', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 16px;
+            min-height: 100vh;
+            font-family: var(--font-sans);
+            background-color: var(--md-surface-container);
+            color: var(--md-on-surface);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .app-shell {
+            max-width: 1180px;
+            margin: 0 auto;
+            background-color: var(--md-surface);
+            border-radius: var(--md-radius-xl);
+            border: 1px solid var(--md-outline-variant);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 24px rgba(0, 32, 28, 0.06);
+        }
+
+        /* Top App Bar */
+        .top-app-bar {
+            background-color: var(--md-surface-container-low);
+            padding: 24px 28px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            border-bottom: 1px solid var(--md-outline-variant);
+        }
+
+        .top-bar-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .app-title-group {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .app-icon-badge {
+            width: 44px;
+            height: 44px;
+            border-radius: 16px;
+            background-color: var(--md-primary-container);
+            color: var(--md-on-primary-container);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .top-app-bar h1 {
+            margin: 0;
+            font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--md-on-surface);
+        }
+
+        .version-chip {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 14px;
+            border-radius: var(--md-radius-pill);
+            background-color: var(--md-secondary-container);
+            color: var(--md-on-secondary-container);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+
+        .app-subtitle {
+            margin: 0;
+            font-size: 0.9rem;
+            color: var(--md-on-surface-variant);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        /* Material 3 Expressive Pill Navigation */
+        .nav-bar-wrapper {
+            padding: 16px 24px 0;
+            background-color: var(--md-surface);
+        }
+
+        .m3-segmented-nav {
+            display: flex;
+            gap: 6px;
+            padding: 6px;
+            background-color: var(--md-surface-container);
+            border-radius: var(--md-radius-pill);
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .tab-btn {
+            flex: 1;
+            appearance: none;
+            border: none;
+            background: transparent;
+            color: var(--md-on-surface-variant);
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 600;
+            padding: 12px 16px;
+            border-radius: var(--md-radius-pill);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background-color 0.25s var(--md-ease-expressive),
+                        color 0.25s var(--md-ease-expressive),
+                        transform 0.15s var(--md-ease-expressive);
+            white-space: nowrap;
+        }
+
+        .tab-btn:hover {
+            background-color: rgba(0, 106, 96, 0.08);
+            color: var(--md-on-surface);
+        }
+
+        .tab-btn:active {
+            transform: scale(0.97);
+        }
+
+        .tab-btn.active {
+            background-color: var(--md-secondary-container);
+            color: var(--md-on-secondary-container);
+            font-weight: 700;
+        }
+
+        .tab-btn:focus-visible {
+            outline: 2px solid var(--md-primary);
+            outline-offset: 2px;
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+            padding: 28px 24px 32px;
+            animation: m3FadeUp 0.28s var(--md-ease-expressive);
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes m3FadeUp {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Shared M3 Buttons & Inputs */
+        .m3-btn {
+            appearance: none;
+            border: none;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 600;
+            min-height: 44px;
+            padding: 10px 22px;
+            border-radius: var(--md-radius-pill);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: transform 0.15s var(--md-ease-expressive),
+                        background-color 0.2s var(--md-ease-expressive),
+                        border-radius 0.2s var(--md-ease-expressive),
+                        box-shadow 0.2s var(--md-ease-expressive);
+            user-select: none;
+        }
+
+        .m3-btn:active {
+            transform: scale(0.96);
+            border-radius: 16px;
+        }
+
+        .m3-btn:focus-visible {
+            outline: 2px solid var(--md-primary);
+            outline-offset: 2px;
+        }
+
+        .m3-btn-filled {
+            background-color: var(--md-primary);
+            color: var(--md-on-primary);
+        }
+        .m3-btn-filled:hover {
+            background-color: #00584F;
+            box-shadow: 0 2px 8px rgba(0, 106, 96, 0.25);
+        }
+
+        .m3-btn-tonal {
+            background-color: var(--md-secondary-container);
+            color: var(--md-on-secondary-container);
+        }
+        .m3-btn-tonal:hover {
+            background-color: #BBDCD5;
+        }
+
+        .m3-btn-tertiary {
+            background-color: var(--md-tertiary-container);
+            color: var(--md-on-tertiary-container);
+        }
+        .m3-btn-tertiary:hover {
+            background-color: #F7C7B4;
+        }
+
+        .m3-btn-error-tonal {
+            background-color: var(--md-error-container);
+            color: var(--md-on-error-container);
+        }
+        .m3-btn-error-tonal:hover {
+            background-color: #F9C3BD;
+        }
+
+        .m3-btn-outlined {
+            background-color: transparent;
+            color: var(--md-primary);
+            border: 1px solid var(--md-outline);
+        }
+        .m3-btn-outlined:hover {
+            background-color: rgba(0, 106, 96, 0.08);
+        }
+
+        .m3-input {
+            font-family: inherit;
+            font-size: 1rem;
+            color: var(--md-on-surface);
+            background-color: var(--md-surface-container-lowest);
+            border: 1.5px solid var(--md-outline-variant);
+            border-radius: var(--md-radius-pill);
+            padding: 12px 20px;
+            min-height: 48px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .m3-input:focus {
+            border-color: var(--md-primary);
+            box-shadow: 0 0 0 3px rgba(0, 106, 96, 0.14);
+        }
+
+        /* TAB 1: Wheel */
+        .wheel-layout {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 28px;
+        }
+
+        .wheel-frame {
+            position: relative;
+            padding: 14px;
+            background-color: var(--md-surface-container-lowest);
+            border-radius: 50%;
+            border: 1px solid var(--md-outline-variant);
+            box-shadow: 0 12px 32px rgba(0, 32, 28, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        canvas {
+            display: block;
+            border-radius: 50%;
+            cursor: pointer;
+            max-width: 100%;
+            height: auto;
+            transition: transform 0.18s var(--md-ease-expressive);
+        }
+
+        canvas:active {
+            transform: scale(0.985);
+        }
+
+        .wheel-controls-panel {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+            max-width: 340px;
+        }
+
+        /* M3 Expressive Extended FAB for Spin */
+        .spin-fab {
+            appearance: none;
+            border: none;
+            font-family: inherit;
+            font-size: 1.35rem;
+            font-weight: 700;
+            padding: 20px 40px;
+            border-radius: var(--md-radius-lg);
+            background-color: var(--md-primary);
+            color: var(--md-on-primary);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            box-shadow: 0 6px 20px rgba(0, 106, 96, 0.28);
+            transition: transform 0.2s var(--md-ease-spring),
+                        border-radius 0.2s var(--md-ease-expressive),
+                        background-color 0.2s,
+                        box-shadow 0.2s;
+            letter-spacing: 0.01em;
+        }
+
+        .spin-fab:hover {
+            background-color: #00584F;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 26px rgba(0, 106, 96, 0.34);
+        }
+
+        .spin-fab:active {
+            transform: scale(0.95);
+            border-radius: var(--md-radius-pill);
+        }
+
+        .spin-fab:focus-visible {
+            outline: 3px solid var(--md-primary-container);
+            outline-offset: 3px;
+        }
+
+        .lock-info-pill {
+            background-color: var(--md-surface-container-high);
+            color: var(--md-on-surface-variant);
+            padding: 12px 20px;
+            border-radius: var(--md-radius-md);
+            font-size: 0.875rem;
+            font-weight: 500;
+            text-align: center;
+            line-height: 1.5;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .result-surface {
+            max-width: 460px;
+            margin: 0 auto;
+            background-color: var(--md-surface-container-low);
+            border: 1px solid var(--md-outline-variant);
+            border-radius: var(--md-radius-lg);
+            padding: 18px 28px;
+            text-align: center;
+        }
+
+        .result-label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--md-on-surface-variant);
+            margin-bottom: 8px;
+        }
+
+        .result-name-pill {
+            display: inline-block;
+            font-size: 1.65rem;
+            font-weight: 800;
+            color: var(--md-on-primary-container);
+            background-color: var(--md-primary-container);
+            padding: 8px 28px;
+            border-radius: var(--md-radius-pill);
+            min-width: 140px;
+        }
+
+        /* TAB 2: Names Management */
+        .names-card {
+            max-width: 760px;
+            margin: 0 auto;
+            background-color: var(--md-surface-container-low);
+            border: 1px solid var(--md-outline-variant);
+            border-radius: var(--md-radius-lg);
+            padding: 24px;
+        }
+
+        .section-heading {
+            margin: 0 0 18px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--md-on-surface);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .input-row .m3-input {
+            flex: 1 1 240px;
+        }
+
+        .name-list-scroll {
+            max-height: 400px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding-right: 4px;
+            margin-bottom: 22px;
+        }
+
+        .name-item-row {
+            background-color: var(--md-surface-container-lowest);
+            border: 1px solid var(--md-outline-variant);
+            border-radius: var(--md-radius-md);
+            padding: 10px 14px 10px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            transition: background-color 0.15s;
+        }
+
+        .name-item-row:hover {
+            background-color: var(--md-surface-container-high);
+        }
+
+        .name-item-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .lock-status-chip {
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: var(--md-radius-pill);
+        }
+
+        .lock-status-chip.locked {
+            background-color: var(--md-tertiary-container);
+            color: var(--md-on-tertiary-container);
+        }
+
+        .lock-status-chip.unlocked {
+            background-color: var(--md-secondary-container);
+            color: var(--md-on-secondary-container);
+        }
+
+        .icon-btn-delete {
+            appearance: none;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: var(--md-radius-pill);
+            background-color: var(--md-error-container);
+            color: var(--md-on-error-container);
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.15s, background-color 0.15s;
+        }
+
+        .icon-btn-delete:hover {
+            background-color: #F9C3BD;
+        }
+
+        .icon-btn-delete:active {
+            transform: scale(0.92);
+        }
+
+        .names-footer-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        .empty-state-box {
+            padding: 36px 20px;
+            text-align: center;
+            color: var(--md-on-surface-variant);
+            background-color: var(--md-surface-container-lowest);
+            border: 1px dashed var(--md-outline-variant);
+            border-radius: var(--md-radius-md);
+            font-size: 0.95rem;
+        }
+
+        /* TAB 3: Groups + Scoring */
+        .groups-toolbar {
+            background-color: var(--md-surface-container-low);
+            border: 1px solid var(--md-outline-variant);
+            border-radius: var(--md-radius-lg);
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        .group-count-field {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .group-count-field label {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--md-on-surface);
+        }
+
+        .group-count-field input {
+            width: 82px;
+            text-align: center;
+            font-weight: 700;
+            padding: 8px 12px;
+            min-height: 42px;
+        }
+
+        .group-list-scroll {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            max-height: 620px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .group-card {
+            background-color: var(--md-surface-container-lowest);
+            border: 1px solid var(--md-outline-variant);
+            border-radius: var(--md-radius-lg);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .group-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--md-surface-container-high);
+        }
+
+        .group-title-text {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--md-on-surface);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .group-count-sub {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--md-on-surface-variant);
+        }
+
+        .group-score-badge {
+            background-color: var(--md-tertiary-container);
+            color: var(--md-on-tertiary-container);
+            padding: 6px 16px;
+            border-radius: var(--md-radius-pill);
+            font-size: 0.92rem;
+            font-weight: 700;
+        }
+
+        .member-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .member-chip-card {
+            background-color: var(--md-surface-container-low);
+            border: 1px solid var(--md-outline-variant);
+            border-radius: var(--md-radius-pill);
+            padding: 6px 8px 6px 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .member-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--md-on-surface);
+        }
+
+        .member-score-pill {
+            background-color: var(--md-primary-container);
+            color: var(--md-on-primary-container);
+            padding: 3px 10px;
+            border-radius: var(--md-radius-pill);
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        .score-btn-group {
+            display: inline-flex;
+            gap: 4px;
+        }
+
+        .score-mini-btn {
+            appearance: none;
+            border: none;
+            min-width: 34px;
+            height: 32px;
+            padding: 0 8px;
+            border-radius: var(--md-radius-pill);
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            background-color: var(--md-secondary-container);
+            color: var(--md-on-secondary-container);
+            transition: transform 0.12s, background-color 0.15s;
+        }
+
+        .score-mini-btn:hover {
+            background-color: var(--md-primary);
+            color: var(--md-on-primary);
+        }
+
+        .score-mini-btn:active {
+            transform: scale(0.92);
+        }
+
+        .group-actions-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-top: 4px;
+        }
+
+        .m3-btn-sm {
+            min-height: 38px;
+            padding: 6px 16px;
+            font-size: 0.875rem;
+        }
+
+        .groups-hint-banner {
+            margin-top: 20px;
+            background-color: var(--md-surface-container-low);
+            border-radius: var(--md-radius-md);
+            padding: 12px 18px;
+            font-size: 0.85rem;
+            color: var(--md-on-surface-variant);
+            text-align: center;
+        }
+
+        /* Footer */
+        .app-footer {
+            background-color: var(--md-surface-container-low);
+            border-top: 1px solid var(--md-outline-variant);
+            padding: 14px 20px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--md-on-surface-variant);
+        }
+
+        /* Material 3 Expressive Dialog */
+        .m3-dialog-scrim {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(15, 23, 21, 0.45);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 1000;
+            animation: scrimIn 0.2s ease;
+        }
+
+        .m3-dialog {
+            background-color: var(--md-surface-container-lowest);
+            border: 1px solid var(--md-outline-variant);
+            border-radius: var(--md-radius-xl);
+            padding: 28px 32px;
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 24px 48px rgba(0, 32, 28, 0.22);
+            animation: dialogPop 0.28s var(--md-ease-spring);
+        }
+
+        .m3-dialog-title {
+            margin: 0 0 12px;
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: var(--md-on-surface);
+        }
+
+        .m3-dialog-winner-badge {
+            display: inline-block;
+            margin: 10px 0 14px;
+            padding: 12px 30px;
+            border-radius: var(--md-radius-pill);
+            background-color: var(--md-primary-container);
+            color: var(--md-on-primary-container);
+            font-size: 2rem;
+            font-weight: 800;
+            word-break: break-word;
+        }
+
+        .m3-dialog-body {
+            margin: 0 0 24px;
+            font-size: 0.95rem;
+            color: var(--md-on-surface-variant);
+            line-height: 1.5;
+        }
+
+        .m3-dialog-actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        @keyframes scrimIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes dialogPop {
+            from { opacity: 0; transform: scale(0.88) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        @media (max-width: 640px) {
+            body { padding: 8px; }
+            .app-shell { border-radius: var(--md-radius-lg); }
+            .top-app-bar { padding: 18px 16px 14px; }
+            .nav-bar-wrapper { padding: 12px 12px 0; }
+            .tab-btn { font-size: 0.85rem; padding: 10px 8px; gap: 5px; }
+            .tab-content { padding: 20px 14px 24px; }
+            .spin-fab { font-size: 1.15rem; padding: 16px 28px; width: 100%; }
+            .m3-dialog { padding: 24px 20px; }
+            .m3-dialog-winner-badge { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="app-shell">
+    <header class="top-app-bar">
+        <div class="top-bar-row">
+            <div class="app-title-group">
+                <div class="app-icon-badge" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/>
+                    </svg>
+                </div>
+                <h1>วงล้อสุ่ม พร้อมระบบคะแนนแยกกลุ่ม</h1>
+            </div>
+            <span class="version-chip">เวอร์ชัน 2.5.0</span>
+        </div>
+        <p class="app-subtitle">🔒 ล็อคอัตโนมัติ • คะแนนกลุ่มเป็นอิสระ (ไม่แจกตามจำนวนคน) • ปุ่ม +5</p>
+    </header>
+
+    <div class="nav-bar-wrapper">
+        <nav class="m3-segmented-nav" role="tablist" aria-label="เมนูหลัก">
+            <button class="tab-btn active" data-tab="tabWheel" role="tab" aria-selected="true">🎡 วงล้อสุ่ม</button>
+            <button class="tab-btn" data-tab="tabNames" role="tab" aria-selected="false">📝 จัดการชื่อ</button>
+            <button class="tab-btn" data-tab="tabGroups" role="tab" aria-selected="false">👥 กลุ่ม + ให้คะแนน</button>
+        </nav>
+    </div>
+
+    <!-- TAB 1: วงล้อ -->
+    <section id="tabWheel" class="tab-content active" role="tabpanel">
+        <div class="wheel-layout">
+            <div class="wheel-frame">
+                <canvas id="wheelCanvas" width="480" height="480" style="width:100%; max-width:440px; height:auto;"></canvas>
+            </div>
+            <div class="wheel-controls-panel">
+                <button id="spinBtnMain" class="spin-fab">🌀 หมุนวงล้อ</button>
+                <div class="lock-info-pill">
+                    <span>🔒 คนที่สุ่มได้จะถูกล็อคทันที<br>ไม่โดนซ้ำจนกว่าจะรีเซ็ต</span>
+                </div>
+            </div>
+        </div>
+        <div class="result-surface">
+            <div class="result-label">🏆 ผลล่าสุด</div>
+            <div class="result-name-pill" id="wheelResultName">-</div>
+        </div>
+    </section>
+
+    <!-- TAB 2: จัดการชื่อ -->
+    <section id="tabNames" class="tab-content" role="tabpanel">
+        <div class="names-card">
+            <h2 class="section-heading">✏️ จัดการสมาชิกวงล้อ</h2>
+            <div class="input-row">
+                <input type="text" id="nameInput" class="m3-input" placeholder="กรอกชื่อใหม่" autocomplete="off">
+                <button id="addNameBtn" class="m3-btn m3-btn-filled">➕ เพิ่มชื่อ</button>
+            </div>
+            <div id="simpleNameList" class="name-list-scroll"></div>
+            <div class="names-footer-actions">
+                <button id="resetLockOnlyBtn" class="m3-btn m3-btn-tonal">🔓 รีเซ็ต Lock ทั้งหมด</button>
+                <button id="clearAllNamesBtn" class="m3-btn m3-btn-error-tonal">🗑️ ล้างชื่อทั้งหมด</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- TAB 3: กลุ่ม + คะแนน -->
+    <section id="tabGroups" class="tab-content" role="tabpanel">
+        <div class="groups-toolbar">
+            <div class="group-count-field">
+                <label for="groupCount">📊 จำนวนกลุ่ม:</label>
+                <input type="number" id="groupCount" class="m3-input" value="3" min="1" max="10" step="1">
+            </div>
+            <button id="randomGroupBtn" class="m3-btn m3-btn-filled">✨ สุ่มจัดกลุ่มใหม่</button>
+            <button id="resetAllScoresBtn" class="m3-btn m3-btn-outlined">🔄 รีเซ็ตคะแนนทั้งหมด</button>
+        </div>
+
+        <div id="groupsAndScoreContainer" class="group-list-scroll"></div>
+
+        <div class="groups-hint-banner">
+            💡 <strong>คะแนนบุคคล:</strong> +1 / -1 / +5 ข้างชื่อ • <strong>คะแนนกลุ่ม (อิสระ):</strong> กดปุ่ม "+1 กลุ่ม" / "-1 กลุ่ม" / "+5 กลุ่ม" เพื่อเพิ่ม/ลดคะแนนให้ทั้งกลุ่ม (ไม่แจกตามจำนวนคน)
+        </div>
+    </section>
+
+    <footer class="app-footer">
+        🎉 หมุนวงล้อ: หน่วงเวลา 0.4 วินาทีก่อนแสดงชื่อ พร้อม Popup | คะแนนกลุ่มเป็นอิสระ ไม่ต้องหารตามจำนวนคน
+    </footer>
+</div>
+
+<script>
+    // ---------- Data ----------
+    let members = [];              // { name, locked }
+    let personScores = {};         // คะแนนบุคคล { name: number }
+    let groupScores = {};          // คะแนนกลุ่ม (key: group index) คะแนนเป็นอิสระ
+    let currentGroups = [];        // array of arrays (ชื่อ)
+
+    // Wheel animation
+    let currentRotation = 0;
+    let spinning = false;
+    let animId = null;
+    const canvas = document.getElementById('wheelCanvas');
+    const ctx = canvas.getContext('2d');
+
+    // Harmonious Material You slice palette
+    const colorPalette = [
+        '#4DB6AC', '#FFD54F', '#FF8A65', '#7986CB',
+        '#81C784', '#BA68C8', '#4FC3F7', '#F06292',
+        '#AED581', '#FFB74D', '#9575CD', '#4DD0E1',
+        '#E57373', '#DCE775'
+    ];
+
+    // Safe Storage Helpers
+    function saveData() {
+        try {
+            localStorage.setItem('wheelMembersV6', JSON.stringify(members));
+            localStorage.setItem('personScoresV6', JSON.stringify(personScores));
+            localStorage.setItem('groupScoresV6', JSON.stringify(groupScores));
+        } catch (e) { /* ignore in restricted storage */ }
+    }
+
+    function loadData() {
+        let savedMembers = null, savedPersonScores = null, savedGroupScores = null;
+        try {
+            savedMembers = localStorage.getItem('wheelMembersV6');
+            savedPersonScores = localStorage.getItem('personScoresV6');
+            savedGroupScores = localStorage.getItem('groupScoresV6');
+        } catch (e) { /* ignore */ }
+
+        if (savedMembers) {
+            members = JSON.parse(savedMembers);
+        } else {
+            members = [
+                { name: "สมชาย", locked: false },
+                { name: "สมหญิง", locked: false },
+                { name: "มดแดง", locked: false },
+                { name: "ไอซ์", locked: false },
+                { name: "แอมป์", locked: false }
+            ];
+        }
+
+        if (savedPersonScores) {
+            personScores = JSON.parse(savedPersonScores);
+        } else {
+            personScores = {};
+            members.forEach(m => { personScores[m.name] = 0; });
+        }
+
+        if (savedGroupScores) {
+            groupScores = JSON.parse(savedGroupScores);
+        } else {
+            groupScores = {};
+        }
+
+        members.forEach(m => {
+            if (personScores[m.name] === undefined) personScores[m.name] = 0;
+        });
+        saveData();
+    }
+
+    // ---------- M3 In-Page Dialogs (replaces alert/confirm for sandbox compatibility) ----------
+    function showInfoDialog({ title, highlightText = '', message = '', buttonText = 'ปิด' }) {
+        const scrim = document.createElement('div');
+        scrim.className = 'm3-dialog-scrim';
+        scrim.innerHTML = `
+            <div class="m3-dialog" role="dialog" aria-modal="true">
+                <h2 class="m3-dialog-title"></h2>
+                ${highlightText ? '<div class="m3-dialog-winner-badge"></div>' : ''}
+                ${message ? '<p class="m3-dialog-body"></p>' : ''}
+                <div class="m3-dialog-actions">
+                    <button class="m3-btn m3-btn-filled" id="dialogCloseBtn"></button>
+                </div>
+            </div>
+        `;
+        scrim.querySelector('.m3-dialog-title').textContent = title;
+        if (highlightText) scrim.querySelector('.m3-dialog-winner-badge').textContent = highlightText;
+        if (message) scrim.querySelector('.m3-dialog-body').textContent = message;
+        const closeBtn = scrim.querySelector('#dialogCloseBtn');
+        closeBtn.textContent = buttonText;
+
+        const close = () => scrim.remove();
+        closeBtn.addEventListener('click', close);
+        scrim.addEventListener('click', (e) => { if (e.target === scrim) close(); });
+        document.body.appendChild(scrim);
+        closeBtn.focus();
+    }
+
+    function showConfirmDialog({ title, message, confirmText = 'ยืนยัน', cancelText = 'ยกเลิก', isDanger = false, onConfirm }) {
+        const scrim = document.createElement('div');
+        scrim.className = 'm3-dialog-scrim';
+        scrim.innerHTML = `
+            <div class="m3-dialog" role="dialog" aria-modal="true">
+                <h2 class="m3-dialog-title"></h2>
+                <p class="m3-dialog-body"></p>
+                <div class="m3-dialog-actions">
+                    <button class="m3-btn m3-btn-outlined" id="dialogCancelBtn"></button>
+                    <button class="m3-btn ${isDanger ? 'm3-btn-error-tonal' : 'm3-btn-filled'}" id="dialogConfirmBtn"></button>
+                </div>
+            </div>
+        `;
+        scrim.querySelector('.m3-dialog-title').textContent = title;
+        scrim.querySelector('.m3-dialog-body').textContent = message;
+        const cancelBtn = scrim.querySelector('#dialogCancelBtn');
+        const confirmBtn = scrim.querySelector('#dialogConfirmBtn');
+        cancelBtn.textContent = cancelText;
+        confirmBtn.textContent = confirmText;
+
+        const close = () => scrim.remove();
+        cancelBtn.addEventListener('click', close);
+        confirmBtn.addEventListener('click', () => {
+            close();
+            if (typeof onConfirm === 'function') onConfirm();
+        });
+        scrim.addEventListener('click', (e) => { if (e.target === scrim) close(); });
+        document.body.appendChild(scrim);
+        cancelBtn.focus();
+    }
+
+    function refreshAllUI() {
+        renderSimpleNameList();
+        renderGroupsAndScores();
+        drawWheel();
+    }
+
+    // ---- จัดการชื่อ ----
+    function renderSimpleNameList() {
+        const container = document.getElementById('simpleNameList');
+        if (!container) return;
+        if (members.length === 0) {
+            container.innerHTML = '<div class="empty-state-box">📭 ยังไม่มีชื่อในระบบ เพิ่มชื่อด้านบนได้เลย</div>';
+            return;
+        }
+        container.innerHTML = '';
+        members.forEach(member => {
+            const row = document.createElement('div');
+            row.className = 'name-item-row';
+
+            const labelWrap = document.createElement('div');
+            labelWrap.className = 'name-item-label';
+
+            const nameSpan = document.createElement('span');
+            nameSpan.textContent = member.name;
+
+            const statusChip = document.createElement('span');
+            statusChip.className = `lock-status-chip ${member.locked ? 'locked' : 'unlocked'}`;
+            statusChip.textContent = member.locked ? '🔒 ล็อคแล้ว' : '🔓 พร้อมสุ่ม';
+
+            labelWrap.appendChild(nameSpan);
+            labelWrap.appendChild(statusChip);
+
+            const delBtn = document.createElement('button');
+            delBtn.className = 'icon-btn-delete';
+            delBtn.setAttribute('aria-label', `ลบ ${member.name}`);
+            delBtn.textContent = '✖';
+            delBtn.addEventListener('click', () => removeMemberByName(member.name));
+
+            row.appendChild(labelWrap);
+            row.appendChild(delBtn);
+            container.appendChild(row);
+        });
+    }
+
+    function removeMemberByName(name) {
+        members = members.filter(m => m.name !== name);
+        delete personScores[name];
+        currentGroups = [];
+        saveData();
+        refreshAllUI();
+        if (document.getElementById('tabGroups').classList.contains('active') && members.length) {
+            randomGrouping();
+        }
+    }
+
+    function addNewMember(rawName) {
+        const name = rawName.trim();
+        if (!name) return false;
+        if (members.find(m => m.name === name)) {
+            showInfoDialog({
+                title: '⚠️ ชื่อซ้ำ',
+                message: `ชื่อ "${name}" มีอยู่ในระบบแล้ว`
+            });
+            return false;
+        }
+        members.push({ name, locked: false });
+        if (personScores[name] === undefined) personScores[name] = 0;
+        saveData();
+        refreshAllUI();
+        return true;
+    }
+
+    function resetAllLocks() {
+        members.forEach(m => { m.locked = false; });
+        saveData();
+        refreshAllUI();
+        showInfoDialog({
+            title: '🔓 รีเซ็ตล็อคเรียบร้อย',
+            message: 'ทุกคนสามารถสุ่มได้อีกครั้ง'
+        });
+    }
+
+    function clearAllNames() {
+        showConfirmDialog({
+            title: '⚠️ ล้างชื่อทั้งหมด?',
+            message: 'ชื่อสมาชิก รวมถึงคะแนนบุคคลและคะแนนกลุ่มทั้งหมดจะถูกลบ',
+            confirmText: 'ล้างทั้งหมด',
+            isDanger: true,
+            onConfirm: () => {
+                members = [];
+                personScores = {};
+                groupScores = {};
+                currentGroups = [];
+                document.getElementById('wheelResultName').textContent = '-';
+                saveData();
+                refreshAllUI();
+            }
+        });
+    }
+
+    // ---- วงล้อ + หน่วงเวลา 0.4s ----
+    function getAvailableNames() {
+        return members.filter(m => !m.locked).map(m => m.name);
+    }
+
+    function showPopup(winnerName) {
+        showInfoDialog({
+            title: '🎉 ยินดีด้วย! 🎉',
+            highlightText: winnerName,
+            message: 'ถูกสุ่มจากวงล้อและถูกล็อคอัตโนมัติแล้ว',
+            buttonText: 'ปิด'
+        });
+    }
+
+    function spinWheelAndLock() {
+        const available = getAvailableNames();
+        if (available.length === 0) return null;
+        const randomName = available[Math.floor(Math.random() * available.length)];
+        const member = members.find(m => m.name === randomName);
+        if (member) member.locked = true;
+        saveData();
+        refreshAllUI();
+        return randomName;
+    }
+
+    function drawWheel() {
+        if (!ctx) return;
+        const count = members.length;
+        const w = canvas.width, h = canvas.height;
+        const cx = w / 2, cy = h / 2, radius = w * 0.42;
+        ctx.clearRect(0, 0, w, h);
+
+        if (count === 0) {
+            ctx.fillStyle = '#E2EAE7';
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius, 0, 2 * Math.PI);
+            ctx.fill();
+            ctx.fillStyle = '#3F4946';
+            ctx.font = 'bold 20px "Plus Jakarta Sans", "Noto Sans Thai", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('ไม่มีชื่อในวงล้อ', cx, cy);
+            drawNeedle(cx, cy, radius);
+            return;
+        }
+
+        const angleStep = (Math.PI * 2) / count;
+        let start = currentRotation;
+
+        for (let i = 0; i < count; i++) {
+            const end = start + angleStep;
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius, start, end);
+            ctx.lineTo(cx, cy);
+            ctx.fillStyle = colorPalette[i % colorPalette.length];
+            ctx.fill();
+
+            ctx.save();
+            ctx.strokeStyle = '#FFFFFF';
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+
+            ctx.fillStyle = '#171D1B';
+            const fontSize = Math.max(13, Math.min(18, Math.floor(155 / count)));
+            ctx.font = `700 ${fontSize}px "Plus Jakarta Sans", "Noto Sans Thai", sans-serif`;
+            const mid = start + angleStep / 2;
+            const tx = cx + Math.cos(mid) * (radius * 0.65);
+            const ty = cy + Math.sin(mid) * (radius * 0.65);
+            let short = members[i].name;
+            if (short.length > 12) short = short.slice(0, 10) + '..';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(short, tx, ty);
+            ctx.restore();
+
+            start = end;
+        }
+
+        // Center hub
+        ctx.beginPath();
+        ctx.arc(cx, cy, 22, 0, 2 * Math.PI);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fill();
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = '#006A60';
+        ctx.stroke();
+
+        drawNeedle(cx, cy, radius);
+    }
+
+    function drawNeedle(cx, cy, radius) {
+        ctx.save();
+        ctx.fillStyle = '#BA1A1A';
+        ctx.beginPath();
+        ctx.moveTo(cx - 14, cy - radius - 18);
+        ctx.lineTo(cx + 14, cy - radius - 18);
+        ctx.lineTo(cx, cy - radius + 8);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.arc(cx, cy - radius - 11, 5, 0, 2 * Math.PI);
+        ctx.fill();
+        ctx.restore();
+    }
+
+    function animateSpinToName(targetName, callback) {
+        const count = members.length;
+        if (count === 0) { callback(); return; }
+        const targetIdx = members.findIndex(m => m.name === targetName);
+        if (targetIdx === -1) { callback(); return; }
+
+        const angleStep = (Math.PI * 2) / count;
+        const needleAngle = -Math.PI / 2;
+        let targetRot = needleAngle - (targetIdx * angleStep) - angleStep / 2;
+        targetRot = ((targetRot % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+        const fullTurns = 8 * Math.PI * 2;
+        const finalRot = targetRot + fullTurns;
+        const startRot = currentRotation % (2 * Math.PI);
+        const delta = finalRot - startRot;
+        const startTime = performance.now();
+        const duration = 1500;
+
+        function step(now) {
+            const elapsed = now - startTime;
+            const t = Math.min(1, elapsed / duration);
+            const ease = 1 - Math.pow(1 - t, 3);
+            currentRotation = startRot + delta * ease;
+            drawWheel();
+            if (t < 1) {
+                animId = requestAnimationFrame(step);
+            } else {
+                currentRotation = finalRot % (2 * Math.PI);
+                drawWheel();
+                callback();
+            }
+        }
+        if (animId) cancelAnimationFrame(animId);
+        animId = requestAnimationFrame(step);
+    }
+
+    function spinMain() {
+        if (spinning) return;
+        if (members.length === 0) {
+            showInfoDialog({
+                title: 'ไม่มีชื่อในระบบ',
+                message: 'กรุณาเพิ่มชื่อสมาชิกในแท็บ "จัดการชื่อ" ก่อนหมุนวงล้อ'
+            });
+            return;
+        }
+        const available = getAvailableNames();
+        if (available.length === 0) {
+            showInfoDialog({
+                title: '⚠️ ทุกคนถูกล็อคแล้ว',
+                message: 'กด "รีเซ็ต Lock ทั้งหมด" ในแท็บจัดการชื่อ เพื่อสุ่มใหม่อีกครั้ง'
+            });
+            return;
+        }
+
+        spinning = true;
+        const winner = spinWheelAndLock();
+        if (!winner) { spinning = false; return; }
+
+        document.getElementById('wheelResultName').textContent = '🌀 กำลังสุ่ม...';
+
+        animateSpinToName(winner, () => {
+            setTimeout(() => {
+                document.getElementById('wheelResultName').textContent = winner;
+                showPopup(winner);
+                spinning = false;
+                refreshAllUI();
+            }, 400);
+        });
+    }
+
+    // ---- กลุ่ม + คะแนน (คะแนนกลุ่มอิสระ) ----
+    function randomGrouping() {
+        const groupCount = parseInt(document.getElementById('groupCount').value, 10);
+        if (isNaN(groupCount) || groupCount < 1) return;
+        const activeNames = members.map(m => m.name);
+        if (activeNames.length === 0) {
+            showInfoDialog({
+                title: 'ไม่มีชื่อในระบบ',
+                message: 'กรุณาเพิ่มชื่อสมาชิกก่อนจัดกลุ่ม'
+            });
+            return;
+        }
+
+        for (let i = activeNames.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [activeNames[i], activeNames[j]] = [activeNames[j], activeNames[i]];
+        }
+
+        const groups = [];
+        const base = Math.floor(activeNames.length / groupCount);
+        let remainder = activeNames.length % groupCount;
+        let idx = 0;
+
+        for (let g = 0; g < groupCount; g++) {
+            const size = base + (remainder > 0 ? 1 : 0);
+            if (remainder > 0) remainder--;
+            groups.push(activeNames.slice(idx, idx + size));
+            idx += size;
+        }
+
+        currentGroups = groups.filter(g => g.length > 0);
+        groupScores = {};
+        for (let i = 0; i < currentGroups.length; i++) {
+            groupScores[i] = 0;
+        }
+        saveData();
+        renderGroupsAndScores();
+    }
+
+    function addScoreToPerson(name, delta) {
+        if (personScores[name] !== undefined) personScores[name] = (personScores[name] || 0) + delta;
+        else personScores[name] = delta;
+        saveData();
+        renderGroupsAndScores();
+    }
+
+    function addScoreToGroup(groupIndex, delta) {
+        if (groupIndex < 0 || groupIndex >= currentGroups.length) return;
+        if (groupScores[groupIndex] === undefined) groupScores[groupIndex] = 0;
+        groupScores[groupIndex] += delta;
+        saveData();
+        renderGroupsAndScores();
+    }
+
+    function renderGroupsAndScores() {
+        const container = document.getElementById('groupsAndScoreContainer');
+        if (!container) return;
+        if (!currentGroups.length) {
+            container.innerHTML = '<div class="empty-state-box">⚠️ ยังไม่มีกลุ่ม กด "สุ่มจัดกลุ่มใหม่" เพื่อสร้างกลุ่ม</div>';
+            return;
+        }
+
+        container.innerHTML = '';
+        currentGroups.forEach((group, gi) => {
+            const groupScore = groupScores[gi] || 0;
+            const card = document.createElement('div');
+            card.className = 'group-card';
+
+            const header = document.createElement('div');
+            header.className = 'group-card-header';
+            header.innerHTML = `
+                <div class="group-title-text">
+                    <span>📌 กลุ่มที่ ${gi + 1}</span>
+                    <span class="group-count-sub">(${group.length} คน)</span>
+                </div>
+                <span class="group-score-badge">🏆 คะแนนกลุ่ม: ${groupScore}</span>
+            `;
+
+            const memberList = document.createElement('div');
+            memberList.className = 'member-list';
+
+            group.forEach(name => {
+                const personScore = personScores[name] || 0;
+                const chip = document.createElement('div');
+                chip.className = 'member-chip-card';
+
+                const nameEl = document.createElement('span');
+                nameEl.className = 'member-name';
+                nameEl.textContent = name;
+
+                const scoreEl = document.createElement('span');
+                scoreEl.className = 'member-score-pill';
+                scoreEl.textContent = `⭐ ${personScore}`;
+
+                const btnGroup = document.createElement('div');
+                btnGroup.className = 'score-btn-group';
+                [1, -1, 5].forEach(delta => {
+                    const b = document.createElement('button');
+                    b.className = 'score-mini-btn';
+                    b.textContent = delta > 0 ? `+${delta}` : `${delta}`;
+                    b.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        addScoreToPerson(name, delta);
+                    });
+                    btnGroup.appendChild(b);
+                });
+
+                chip.appendChild(nameEl);
+                chip.appendChild(scoreEl);
+                chip.appendChild(btnGroup);
+                memberList.appendChild(chip);
+            });
+
+            const actions = document.createElement('div');
+            actions.className = 'group-actions-row';
+
+            [
+                { delta: 1, label: '➕ +1 กลุ่ม' },
+                { delta: -1, label: '➖ -1 กลุ่ม' },
+                { delta: 5, label: '⭐ +5 กลุ่ม' }
+            ].forEach(item => {
+                const btn = document.createElement('button');
+                btn.className = 'm3-btn m3-btn-tonal m3-btn-sm';
+                btn.textContent = item.label;
+                btn.addEventListener('click', () => addScoreToGroup(gi, item.delta));
+                actions.appendChild(btn);
+            });
+
+            const randBtn = document.createElement('button');
+            randBtn.className = 'm3-btn m3-btn-tertiary m3-btn-sm';
+            randBtn.textContent = '🎲 สุ่มชื่อในกลุ่มนี้';
+            randBtn.addEventListener('click', () => {
+                if (group && group.length) {
+                    const randName = group[Math.floor(Math.random() * group.length)];
+                    showInfoDialog({
+                        title: `🎲 สุ่มชื่อจากกลุ่มที่ ${gi + 1}`,
+                        highlightText: randName,
+                        message: `คะแนนบุคคลปัจจุบัน: ${personScores[randName] || 0} คะแนน`
+                    });
+                }
+            });
+            actions.appendChild(randBtn);
+
+            card.appendChild(header);
+            card.appendChild(memberList);
+            card.appendChild(actions);
+            container.appendChild(card);
+        });
+    }
+
+    function resetAllScores() {
+        showConfirmDialog({
+            title: '🔄 รีเซ็ตคะแนนทั้งหมด?',
+            message: 'ต้องการรีเซ็ตคะแนนบุคคลและคะแนนกลุ่มทั้งหมดเป็น 0 ใช่หรือไม่?',
+            confirmText: 'รีเซ็ตคะแนน',
+            isDanger: true,
+            onConfirm: () => {
+                members.forEach(m => { personScores[m.name] = 0; });
+                for (let i = 0; i < currentGroups.length; i++) {
+                    groupScores[i] = 0;
+                }
+                saveData();
+                renderGroupsAndScores();
+            }
+        });
+    }
+
+    // ---- Event Bindings ----
+    function bindEvents() {
+        const nameInput = document.getElementById('nameInput');
+        document.getElementById('addNameBtn')?.addEventListener('click', () => {
+            if (addNewMember(nameInput.value)) nameInput.value = '';
+        });
+        nameInput?.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                if (addNewMember(nameInput.value)) nameInput.value = '';
+            }
+        });
+
+        document.getElementById('resetLockOnlyBtn')?.addEventListener('click', resetAllLocks);
+        document.getElementById('clearAllNamesBtn')?.addEventListener('click', clearAllNames);
+        document.getElementById('spinBtnMain')?.addEventListener('click', spinMain);
+        canvas?.addEventListener('click', spinMain);
+        document.getElementById('randomGroupBtn')?.addEventListener('click', randomGrouping);
+        document.getElementById('resetAllScoresBtn')?.addEventListener('click', resetAllScores);
+        window.addEventListener('resize', () => drawWheel());
+    }
+
+    function initTabs() {
+        const btns = document.querySelectorAll('.tab-btn');
+        const contents = document.querySelectorAll('.tab-content');
+        btns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tabId = btn.getAttribute('data-tab');
+                btns.forEach(b => {
+                    b.classList.remove('active');
+                    b.setAttribute('aria-selected', 'false');
+                });
+                contents.forEach(c => c.classList.remove('active'));
+                btn.classList.add('active');
+                btn.setAttribute('aria-selected', 'true');
+                document.getElementById(tabId).classList.add('active');
+                if (tabId === 'tabGroups' && currentGroups.length === 0 && members.length) {
+                    randomGrouping();
+                }
+                refreshAllUI();
+            });
+        });
+    }
+
+    loadData();
+    bindEvents();
+    initTabs();
+    refreshAllUI();
+</script>
+</body>
+</html>
