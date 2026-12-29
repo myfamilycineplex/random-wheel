@@ -127,6 +127,13 @@
             color: var(--md-on-surface);
         }
 
+        .top-bar-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
         .version-chip {
             display: inline-flex;
             align-items: center;
@@ -431,6 +438,28 @@
             margin-bottom: 8px;
         }
 
+        .result-name-row {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .result-avatar {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2.5px solid var(--md-primary);
+            background-color: var(--md-surface-container-lowest);
+            display: none;
+        }
+
+        .result-avatar.visible {
+            display: block;
+        }
+
         .result-name-pill {
             display: inline-block;
             font-size: 1.65rem;
@@ -502,9 +531,113 @@
         .name-item-label {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
             font-weight: 600;
             font-size: 1rem;
+            min-width: 0;
+        }
+
+        .member-avatar-thumb {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1.5px solid var(--md-outline-variant);
+            background-color: var(--md-surface-container-high);
+            flex-shrink: 0;
+        }
+
+        .member-avatar-placeholder {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--md-secondary-container);
+            color: var(--md-on-secondary-container);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .name-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .icon-btn-photo {
+            appearance: none;
+            border: none;
+            height: 36px;
+            padding: 0 12px;
+            border-radius: var(--md-radius-pill);
+            background-color: var(--md-secondary-container);
+            color: var(--md-on-secondary-container);
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: transform 0.15s, background-color 0.15s;
+        }
+
+        .icon-btn-photo:hover {
+            background-color: #BBDCD5;
+        }
+
+        .icon-btn-photo:active {
+            transform: scale(0.94);
+        }
+
+        .pending-image-bar {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            margin-top: -10px;
+            margin-bottom: 16px;
+            padding: 8px 14px;
+            background-color: var(--md-surface-container-lowest);
+            border: 1px solid var(--md-outline-variant);
+            border-radius: var(--md-radius-pill);
+            width: fit-content;
+        }
+
+        .pending-image-bar.visible {
+            display: inline-flex;
+        }
+
+        .pending-image-bar img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .pending-image-bar span {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--md-on-surface-variant);
+        }
+
+        .pending-clear-btn {
+            appearance: none;
+            border: none;
+            background: var(--md-error-container);
+            color: var(--md-on-error-container);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .lock-status-chip {
@@ -601,31 +734,30 @@
 
         .group-list-scroll {
             display: grid;
-            grid-template-columns: 1fr;
-            gap: 16px;
-            max-height: 620px;
-            overflow-y: auto;
-            padding-right: 4px;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 20px;
+            align-items: start;
         }
 
         .group-card {
             background-color: var(--md-surface-container-lowest);
             border: 1px solid var(--md-outline-variant);
             border-radius: var(--md-radius-lg);
-            padding: 20px;
+            overflow: hidden;
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            box-shadow: 0 2px 10px rgba(0, 32, 28, 0.04);
         }
 
         .group-card-header {
+            background-color: var(--md-surface-container-low);
+            padding: 16px 20px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
             gap: 10px;
-            padding-bottom: 12px;
-            border-bottom: 1px solid var(--md-surface-container-high);
+            border-bottom: 1px solid var(--md-outline-variant);
         }
 
         .group-title-text {
@@ -638,50 +770,146 @@
         }
 
         .group-count-sub {
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--md-on-surface-variant);
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--md-on-secondary-container);
+            background-color: var(--md-secondary-container);
+            padding: 2px 10px;
+            border-radius: var(--md-radius-pill);
         }
 
-        .group-score-badge {
+        /* Dedicated Group Score Control Bar */
+        .group-score-panel {
             background-color: var(--md-tertiary-container);
             color: var(--md-on-tertiary-container);
-            padding: 6px 16px;
-            border-radius: var(--md-radius-pill);
-            font-size: 0.92rem;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            border-bottom: 1px solid rgba(55, 14, 0, 0.1);
+        }
+
+        .group-score-display {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .group-score-label {
+            font-size: 0.88rem;
             font-weight: 700;
         }
 
-        .member-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
+        .group-score-value {
+            font-size: 1.4rem;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+            background-color: rgba(255, 255, 255, 0.72);
+            color: var(--md-on-tertiary-container);
+            padding: 2px 14px;
+            border-radius: var(--md-radius-pill);
+            min-width: 52px;
+            text-align: center;
         }
 
-        .member-chip-card {
-            background-color: var(--md-surface-container-low);
-            border: 1px solid var(--md-outline-variant);
-            border-radius: var(--md-radius-pill);
-            padding: 6px 8px 6px 16px;
+        .group-score-btns {
             display: inline-flex;
             align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .group-delta-btn {
+            appearance: none;
+            border: none;
+            height: 36px;
+            padding: 0 12px;
+            border-radius: var(--md-radius-pill);
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.12s, background-color 0.15s, box-shadow 0.15s;
+        }
+
+        .group-delta-btn:active {
+            transform: scale(0.93);
+        }
+
+        .group-delta-btn.is-neg {
+            background-color: rgba(255, 255, 255, 0.65);
+            color: var(--md-error);
+        }
+        .group-delta-btn.is-neg:hover {
+            background-color: var(--md-error-container);
+        }
+
+        .group-delta-btn.is-pos {
+            background-color: var(--md-surface-container-lowest);
+            color: var(--md-on-tertiary-container);
+        }
+        .group-delta-btn.is-pos:hover {
+            background-color: #FFFFFF;
+            box-shadow: 0 2px 6px rgba(55, 14, 0, 0.14);
+        }
+
+        .group-delta-btn.is-boost {
+            background-color: var(--md-tertiary);
+            color: var(--md-on-tertiary);
+        }
+        .group-delta-btn.is-boost:hover {
+            background-color: #823819;
+        }
+
+        /* Clean Vertical Member Rows */
+        .member-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 16px 20px;
+        }
+
+        .member-row {
+            background-color: var(--md-surface-container-low);
+            border: 1px solid var(--md-outline-variant);
+            border-radius: var(--md-radius-md);
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            transition: background-color 0.15s;
+        }
+
+        .member-row:hover {
+            background-color: var(--md-surface-container);
         }
 
         .member-name {
-            font-weight: 600;
-            font-size: 0.95rem;
+            font-weight: 700;
+            font-size: 1rem;
             color: var(--md-on-surface);
+            word-break: break-word;
+        }
+
+        .member-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
         }
 
         .member-score-pill {
             background-color: var(--md-primary-container);
             color: var(--md-on-primary-container);
-            padding: 3px 10px;
+            padding: 4px 12px;
             border-radius: var(--md-radius-pill);
-            font-size: 0.82rem;
-            font-weight: 700;
+            font-size: 0.92rem;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+            min-width: 56px;
+            text-align: center;
         }
 
         .score-btn-group {
@@ -692,33 +920,49 @@
         .score-mini-btn {
             appearance: none;
             border: none;
-            min-width: 34px;
-            height: 32px;
-            padding: 0 8px;
+            min-width: 38px;
+            height: 34px;
+            padding: 0 10px;
             border-radius: var(--md-radius-pill);
             font-family: inherit;
-            font-size: 0.82rem;
+            font-size: 0.85rem;
             font-weight: 700;
             cursor: pointer;
-            background-color: var(--md-secondary-container);
-            color: var(--md-on-secondary-container);
             transition: transform 0.12s, background-color 0.15s;
         }
 
-        .score-mini-btn:hover {
+        .score-mini-btn.is-neg {
+            background-color: var(--md-error-container);
+            color: var(--md-on-error-container);
+        }
+        .score-mini-btn.is-neg:hover {
+            background-color: #F9C3BD;
+        }
+
+        .score-mini-btn.is-pos {
+            background-color: var(--md-secondary-container);
+            color: var(--md-on-secondary-container);
+        }
+        .score-mini-btn.is-pos:hover {
+            background-color: #B4D8D1;
+        }
+
+        .score-mini-btn.is-boost {
             background-color: var(--md-primary);
             color: var(--md-on-primary);
+        }
+        .score-mini-btn.is-boost:hover {
+            background-color: #00584F;
         }
 
         .score-mini-btn:active {
             transform: scale(0.92);
         }
 
-        .group-actions-row {
+        .group-card-footer {
+            padding: 0 20px 16px;
             display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            padding-top: 4px;
+            justify-content: flex-end;
         }
 
         .m3-btn-sm {
@@ -780,6 +1024,17 @@
             color: var(--md-on-surface);
         }
 
+        .m3-dialog-avatar {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--md-primary);
+            margin: 6px auto 8px;
+            display: block;
+            box-shadow: 0 6px 16px rgba(0, 106, 96, 0.18);
+        }
+
         .m3-dialog-winner-badge {
             display: inline-block;
             margin: 10px 0 14px;
@@ -806,6 +1061,40 @@
             flex-wrap: wrap;
         }
 
+        /* 1.5x Larger Winner Popup */
+        .m3-dialog.is-winner {
+            max-width: 560px;
+            padding: 36px 40px;
+        }
+
+        .m3-dialog.is-winner .m3-dialog-title {
+            font-size: 2.18rem;
+            margin-bottom: 16px;
+        }
+
+        .m3-dialog.is-winner .m3-dialog-avatar {
+            width: 132px;
+            height: 132px;
+            margin: 10px auto 12px;
+        }
+
+        .m3-dialog.is-winner .m3-dialog-winner-badge {
+            font-size: 3rem;
+            padding: 16px 40px;
+            margin: 12px 0 18px;
+        }
+
+        .m3-dialog.is-winner .m3-dialog-body {
+            font-size: 1.425rem;
+            margin-bottom: 28px;
+        }
+
+        .m3-dialog.is-winner .m3-dialog-actions .m3-btn {
+            font-size: 1.2rem;
+            min-height: 52px;
+            padding: 12px 32px;
+        }
+
         @keyframes scrimIn {
             from { opacity: 0; }
             to { opacity: 1; }
@@ -824,8 +1113,15 @@
             .tab-btn { font-size: 0.85rem; padding: 10px 8px; gap: 5px; }
             .tab-content { padding: 20px 14px 24px; }
             .spin-fab { font-size: 1.15rem; padding: 16px 28px; width: 100%; }
+            .group-list-scroll { grid-template-columns: 1fr; }
+            .member-row { flex-wrap: wrap; }
+            .member-controls { width: 100%; justify-content: space-between; }
             .m3-dialog { padding: 24px 20px; }
             .m3-dialog-winner-badge { font-size: 1.5rem; }
+            .m3-dialog.is-winner { padding: 28px 20px; }
+            .m3-dialog.is-winner .m3-dialog-title { font-size: 1.75rem; }
+            .m3-dialog.is-winner .m3-dialog-winner-badge { font-size: 2.25rem; padding: 12px 26px; }
+            .m3-dialog.is-winner .m3-dialog-body { font-size: 1.2rem; }
         }
     </style>
 </head>
@@ -842,7 +1138,12 @@
                 </div>
                 <h1>วงล้อสุ่ม พร้อมระบบคะแนนแยกกลุ่ม</h1>
             </div>
-            <span class="version-chip">เวอร์ชัน 2.5.0</span>
+            <div class="top-bar-actions">
+                <button id="openFileBtn" class="m3-btn m3-btn-tonal m3-btn-sm" title="เปิดไฟล์ข้อมูล (.json)">📂 เปิดไฟล์...</button>
+                <button id="saveAsBtn" class="m3-btn m3-btn-outlined m3-btn-sm" title="บันทึกข้อมูลเป็นไฟล์ (.json)">💾 บันทึกเป็น...</button>
+                <input type="file" id="openFileInput" accept=".json,application/json" hidden>
+                <span class="version-chip">เวอร์ชัน 2.5.0</span>
+            </div>
         </div>
         <p class="app-subtitle">🔒 ล็อคอัตโนมัติ • คะแนนกลุ่มเป็นอิสระ (ไม่แจกตามจำนวนคน) • ปุ่ม +5</p>
     </header>
@@ -870,7 +1171,10 @@
         </div>
         <div class="result-surface">
             <div class="result-label">🏆 ผลล่าสุด</div>
-            <div class="result-name-pill" id="wheelResultName">-</div>
+            <div class="result-name-row">
+                <img id="wheelResultAvatar" class="result-avatar" alt="">
+                <div class="result-name-pill" id="wheelResultName">-</div>
+            </div>
         </div>
     </section>
 
@@ -880,7 +1184,15 @@
             <h2 class="section-heading">✏️ จัดการสมาชิกวงล้อ</h2>
             <div class="input-row">
                 <input type="text" id="nameInput" class="m3-input" placeholder="กรอกชื่อใหม่" autocomplete="off">
-                <button id="addNameBtn" class="m3-btn m3-btn-filled">➕ เพิ่มชื่อ</button>
+                <button id="pickNewImageBtn" class="m3-btn m3-btn-tonal" type="button">🖼️ เลือกรูป</button>
+                <button id="addNameBtn" class="m3-btn m3-btn-filled" type="button">➕ เพิ่มชื่อ</button>
+                <input type="file" id="newMemberImageInput" accept="image/*" hidden>
+                <input type="file" id="editMemberImageInput" accept="image/*" hidden>
+            </div>
+            <div id="pendingImageBar" class="pending-image-bar">
+                <img id="pendingImagePreview" src="" alt="">
+                <span>แนบรูปภาพแล้ว</span>
+                <button id="clearPendingImageBtn" class="pending-clear-btn" type="button" title="ลบรูปที่เลือก">✖</button>
             </div>
             <div id="simpleNameList" class="name-list-scroll"></div>
             <div class="names-footer-actions">
@@ -915,10 +1227,83 @@
 
 <script>
     // ---------- Data ----------
-    let members = [];              // { name, locked }
+    let members = [];              // { name, locked, image? }
     let personScores = {};         // คะแนนบุคคล { name: number }
     let groupScores = {};          // คะแนนกลุ่ม (key: group index) คะแนนเป็นอิสระ
     let currentGroups = [];        // array of arrays (ชื่อ)
+
+    // Image state & cache
+    const imageCache = {};
+    let pendingNewImage = null;
+    let editingMemberName = null;
+
+    function getCachedImage(dataUrl) {
+        if (!dataUrl) return null;
+        if (imageCache[dataUrl]) return imageCache[dataUrl];
+        const img = new Image();
+        img.onload = () => drawWheel();
+        img.src = dataUrl;
+        imageCache[dataUrl] = img;
+        return img;
+    }
+
+    function compressImageFile(file, size = 180) {
+        return new Promise((resolve, reject) => {
+            if (!file || !file.type.startsWith('image/')) {
+                reject(new Error('Invalid image'));
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = () => {
+                const img = new Image();
+                img.onload = () => {
+                    const c = document.createElement('canvas');
+                    c.width = size;
+                    c.height = size;
+                    const cctx = c.getContext('2d');
+                    const minSide = Math.min(img.width, img.height);
+                    const sx = (img.width - minSide) / 2;
+                    const sy = (img.height - minSide) / 2;
+                    cctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+                    resolve(c.toDataURL('image/jpeg', 0.84));
+                };
+                img.onerror = () => reject(new Error('Image load failed'));
+                img.src = String(reader.result);
+            };
+            reader.onerror = () => reject(new Error('File read failed'));
+            reader.readAsDataURL(file);
+        });
+    }
+
+    function setPendingImage(dataUrl) {
+        pendingNewImage = dataUrl || null;
+        const bar = document.getElementById('pendingImageBar');
+        const preview = document.getElementById('pendingImagePreview');
+        if (!bar || !preview) return;
+        if (pendingNewImage) {
+            preview.src = pendingNewImage;
+            bar.classList.add('visible');
+        } else {
+            preview.src = '';
+            bar.classList.remove('visible');
+        }
+    }
+
+    function updateResultDisplay(name, imageUrl = null) {
+        const nameEl = document.getElementById('wheelResultName');
+        const avatarEl = document.getElementById('wheelResultAvatar');
+        if (nameEl) nameEl.textContent = name;
+        if (avatarEl) {
+            if (imageUrl) {
+                avatarEl.src = imageUrl;
+                avatarEl.alt = name;
+                avatarEl.classList.add('visible');
+            } else {
+                avatarEl.src = '';
+                avatarEl.classList.remove('visible');
+            }
+        }
+    }
 
     // Wheel animation
     let currentRotation = 0;
@@ -941,15 +1326,17 @@
             localStorage.setItem('wheelMembersV6', JSON.stringify(members));
             localStorage.setItem('personScoresV6', JSON.stringify(personScores));
             localStorage.setItem('groupScoresV6', JSON.stringify(groupScores));
+            localStorage.setItem('currentGroupsV6', JSON.stringify(currentGroups));
         } catch (e) { /* ignore in restricted storage */ }
     }
 
     function loadData() {
-        let savedMembers = null, savedPersonScores = null, savedGroupScores = null;
+        let savedMembers = null, savedPersonScores = null, savedGroupScores = null, savedGroups = null;
         try {
             savedMembers = localStorage.getItem('wheelMembersV6');
             savedPersonScores = localStorage.getItem('personScoresV6');
             savedGroupScores = localStorage.getItem('groupScoresV6');
+            savedGroups = localStorage.getItem('currentGroupsV6');
         } catch (e) { /* ignore */ }
 
         if (savedMembers) {
@@ -977,6 +1364,12 @@
             groupScores = {};
         }
 
+        if (savedGroups) {
+            currentGroups = JSON.parse(savedGroups);
+        } else {
+            currentGroups = [];
+        }
+
         members.forEach(m => {
             if (personScores[m.name] === undefined) personScores[m.name] = 0;
         });
@@ -984,12 +1377,13 @@
     }
 
     // ---------- M3 In-Page Dialogs (replaces alert/confirm for sandbox compatibility) ----------
-    function showInfoDialog({ title, highlightText = '', message = '', buttonText = 'ปิด' }) {
+    function showInfoDialog({ title, highlightText = '', message = '', buttonText = 'ปิด', imageUrl = null, isWinner = false }) {
         const scrim = document.createElement('div');
         scrim.className = 'm3-dialog-scrim';
         scrim.innerHTML = `
-            <div class="m3-dialog" role="dialog" aria-modal="true">
+            <div class="m3-dialog${isWinner ? ' is-winner' : ''}" role="dialog" aria-modal="true">
                 <h2 class="m3-dialog-title"></h2>
+                ${imageUrl ? '<img class="m3-dialog-avatar" alt="">' : ''}
                 ${highlightText ? '<div class="m3-dialog-winner-badge"></div>' : ''}
                 ${message ? '<p class="m3-dialog-body"></p>' : ''}
                 <div class="m3-dialog-actions">
@@ -998,6 +1392,11 @@
             </div>
         `;
         scrim.querySelector('.m3-dialog-title').textContent = title;
+        if (imageUrl) {
+            const avatar = scrim.querySelector('.m3-dialog-avatar');
+            avatar.src = imageUrl;
+            avatar.alt = highlightText || title;
+        }
         if (highlightText) scrim.querySelector('.m3-dialog-winner-badge').textContent = highlightText;
         if (message) scrim.querySelector('.m3-dialog-body').textContent = message;
         const closeBtn = scrim.querySelector('#dialogCloseBtn');
@@ -1063,6 +1462,19 @@
             const labelWrap = document.createElement('div');
             labelWrap.className = 'name-item-label';
 
+            if (member.image) {
+                const imgEl = document.createElement('img');
+                imgEl.className = 'member-avatar-thumb';
+                imgEl.src = member.image;
+                imgEl.alt = member.name;
+                labelWrap.appendChild(imgEl);
+            } else {
+                const placeholder = document.createElement('span');
+                placeholder.className = 'member-avatar-placeholder';
+                placeholder.textContent = member.name.charAt(0);
+                labelWrap.appendChild(placeholder);
+            }
+
             const nameSpan = document.createElement('span');
             nameSpan.textContent = member.name;
 
@@ -1073,14 +1485,47 @@
             labelWrap.appendChild(nameSpan);
             labelWrap.appendChild(statusChip);
 
+            const actionsWrap = document.createElement('div');
+            actionsWrap.className = 'name-item-actions';
+
+            const photoBtn = document.createElement('button');
+            photoBtn.className = 'icon-btn-photo';
+            photoBtn.type = 'button';
+            photoBtn.textContent = member.image ? '🖼️ เปลี่ยนรูป' : '🖼️ เพิ่มรูป';
+            photoBtn.addEventListener('click', () => {
+                editingMemberName = member.name;
+                const editInput = document.getElementById('editMemberImageInput');
+                if (editInput) {
+                    editInput.value = '';
+                    editInput.click();
+                }
+            });
+            actionsWrap.appendChild(photoBtn);
+
+            if (member.image) {
+                const removePhotoBtn = document.createElement('button');
+                removePhotoBtn.className = 'icon-btn-photo';
+                removePhotoBtn.type = 'button';
+                removePhotoBtn.title = 'ลบรูปภาพ';
+                removePhotoBtn.textContent = 'ลบรูป';
+                removePhotoBtn.addEventListener('click', () => {
+                    member.image = null;
+                    saveData();
+                    refreshAllUI();
+                });
+                actionsWrap.appendChild(removePhotoBtn);
+            }
+
             const delBtn = document.createElement('button');
             delBtn.className = 'icon-btn-delete';
+            delBtn.type = 'button';
             delBtn.setAttribute('aria-label', `ลบ ${member.name}`);
             delBtn.textContent = '✖';
             delBtn.addEventListener('click', () => removeMemberByName(member.name));
+            actionsWrap.appendChild(delBtn);
 
             row.appendChild(labelWrap);
-            row.appendChild(delBtn);
+            row.appendChild(actionsWrap);
             container.appendChild(row);
         });
     }
@@ -1106,8 +1551,9 @@
             });
             return false;
         }
-        members.push({ name, locked: false });
+        members.push({ name, locked: false, image: pendingNewImage || null });
         if (personScores[name] === undefined) personScores[name] = 0;
+        setPendingImage(null);
         saveData();
         refreshAllUI();
         return true;
@@ -1134,7 +1580,7 @@
                 personScores = {};
                 groupScores = {};
                 currentGroups = [];
-                document.getElementById('wheelResultName').textContent = '-';
+                updateResultDisplay('-', null);
                 saveData();
                 refreshAllUI();
             }
@@ -1147,11 +1593,14 @@
     }
 
     function showPopup(winnerName) {
+        const winnerMember = members.find(m => m.name === winnerName);
         showInfoDialog({
             title: '🎉 ยินดีด้วย! 🎉',
             highlightText: winnerName,
             message: 'ถูกสุ่มจากวงล้อและถูกล็อคอัตโนมัติแล้ว',
-            buttonText: 'ปิด'
+            buttonText: 'ปิด',
+            imageUrl: winnerMember && winnerMember.image ? winnerMember.image : null,
+            isWinner: true
         });
     }
 
@@ -1203,17 +1652,54 @@
             ctx.lineWidth = 2.5;
             ctx.stroke();
 
-            ctx.fillStyle = '#171D1B';
-            const fontSize = Math.max(13, Math.min(18, Math.floor(155 / count)));
-            ctx.font = `700 ${fontSize}px "Plus Jakarta Sans", "Noto Sans Thai", sans-serif`;
             const mid = start + angleStep / 2;
-            const tx = cx + Math.cos(mid) * (radius * 0.65);
-            const ty = cy + Math.sin(mid) * (radius * 0.65);
-            let short = members[i].name;
+            const member = members[i];
+            const imgObj = member.image ? getCachedImage(member.image) : null;
+            const hasLoadedImg = Boolean(imgObj && imgObj.complete && imgObj.naturalWidth > 0);
+
+            let short = member.name;
             if (short.length > 12) short = short.slice(0, 10) + '..';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            ctx.fillText(short, tx, ty);
+
+            if (hasLoadedImg) {
+                // Fit circular avatar nicely within the slice
+                const chordAtAvatar = 2 * (radius * 0.72) * Math.sin(Math.min(angleStep / 2, Math.PI / 3));
+                const avatarRadius = Math.max(12, Math.min(28, chordAtAvatar * 0.36));
+                const ax = cx + Math.cos(mid) * (radius * 0.72);
+                const ay = cy + Math.sin(mid) * (radius * 0.72);
+
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(ax, ay, avatarRadius, 0, Math.PI * 2);
+                ctx.closePath();
+                ctx.clip();
+                ctx.drawImage(imgObj, ax - avatarRadius, ay - avatarRadius, avatarRadius * 2, avatarRadius * 2);
+                ctx.restore();
+
+                ctx.beginPath();
+                ctx.arc(ax, ay, avatarRadius, 0, Math.PI * 2);
+                ctx.lineWidth = 2.5;
+                ctx.strokeStyle = '#FFFFFF';
+                ctx.stroke();
+
+                // Draw name closer to the hub
+                ctx.fillStyle = '#171D1B';
+                const fontSize = Math.max(11, Math.min(15, Math.floor(135 / count)));
+                ctx.font = `700 ${fontSize}px "Plus Jakarta Sans", "Noto Sans Thai", sans-serif`;
+                const tx = cx + Math.cos(mid) * (radius * 0.42);
+                const ty = cy + Math.sin(mid) * (radius * 0.42);
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(short, tx, ty);
+            } else {
+                ctx.fillStyle = '#171D1B';
+                const fontSize = Math.max(13, Math.min(18, Math.floor(155 / count)));
+                ctx.font = `700 ${fontSize}px "Plus Jakarta Sans", "Noto Sans Thai", sans-serif`;
+                const tx = cx + Math.cos(mid) * (radius * 0.65);
+                const ty = cy + Math.sin(mid) * (radius * 0.65);
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(short, tx, ty);
+            }
             ctx.restore();
 
             start = end;
@@ -1305,11 +1791,12 @@
         const winner = spinWheelAndLock();
         if (!winner) { spinning = false; return; }
 
-        document.getElementById('wheelResultName').textContent = '🌀 กำลังสุ่ม...';
+        updateResultDisplay('🌀 กำลังสุ่ม...', null);
 
         animateSpinToName(winner, () => {
             setTimeout(() => {
-                document.getElementById('wheelResultName').textContent = winner;
+                const winnerMember = members.find(m => m.name === winner);
+                updateResultDisplay(winner, winnerMember && winnerMember.image ? winnerMember.image : null);
                 showPopup(winner);
                 spinning = false;
                 refreshAllUI();
@@ -1390,22 +1877,51 @@
             header.innerHTML = `
                 <div class="group-title-text">
                     <span>📌 กลุ่มที่ ${gi + 1}</span>
-                    <span class="group-count-sub">(${group.length} คน)</span>
                 </div>
-                <span class="group-score-badge">🏆 คะแนนกลุ่ม: ${groupScore}</span>
+                <span class="group-count-sub">${group.length} คน</span>
             `;
+
+            const groupScorePanel = document.createElement('div');
+            groupScorePanel.className = 'group-score-panel';
+
+            const scoreDisplay = document.createElement('div');
+            scoreDisplay.className = 'group-score-display';
+            scoreDisplay.innerHTML = `
+                <span class="group-score-label">🏆 คะแนนกลุ่ม</span>
+                <span class="group-score-value">${groupScore}</span>
+            `;
+
+            const groupScoreBtns = document.createElement('div');
+            groupScoreBtns.className = 'group-score-btns';
+            [
+                { delta: -1, label: '-1 กลุ่ม', cls: 'is-neg' },
+                { delta: 1, label: '+1 กลุ่ม', cls: 'is-pos' },
+                { delta: 5, label: '+5 กลุ่ม', cls: 'is-boost' }
+            ].forEach(item => {
+                const btn = document.createElement('button');
+                btn.className = `group-delta-btn ${item.cls}`;
+                btn.textContent = item.label;
+                btn.addEventListener('click', () => addScoreToGroup(gi, item.delta));
+                groupScoreBtns.appendChild(btn);
+            });
+
+            groupScorePanel.appendChild(scoreDisplay);
+            groupScorePanel.appendChild(groupScoreBtns);
 
             const memberList = document.createElement('div');
             memberList.className = 'member-list';
 
             group.forEach(name => {
                 const personScore = personScores[name] || 0;
-                const chip = document.createElement('div');
-                chip.className = 'member-chip-card';
+                const row = document.createElement('div');
+                row.className = 'member-row';
 
                 const nameEl = document.createElement('span');
                 nameEl.className = 'member-name';
                 nameEl.textContent = name;
+
+                const controls = document.createElement('div');
+                controls.className = 'member-controls';
 
                 const scoreEl = document.createElement('span');
                 scoreEl.className = 'member-score-pill';
@@ -1413,56 +1929,52 @@
 
                 const btnGroup = document.createElement('div');
                 btnGroup.className = 'score-btn-group';
-                [1, -1, 5].forEach(delta => {
+                [
+                    { delta: -1, label: '-1', cls: 'is-neg' },
+                    { delta: 1, label: '+1', cls: 'is-pos' },
+                    { delta: 5, label: '+5', cls: 'is-boost' }
+                ].forEach(item => {
                     const b = document.createElement('button');
-                    b.className = 'score-mini-btn';
-                    b.textContent = delta > 0 ? `+${delta}` : `${delta}`;
+                    b.className = `score-mini-btn ${item.cls}`;
+                    b.textContent = item.label;
                     b.addEventListener('click', (e) => {
                         e.stopPropagation();
-                        addScoreToPerson(name, delta);
+                        addScoreToPerson(name, item.delta);
                     });
                     btnGroup.appendChild(b);
                 });
 
-                chip.appendChild(nameEl);
-                chip.appendChild(scoreEl);
-                chip.appendChild(btnGroup);
-                memberList.appendChild(chip);
+                controls.appendChild(scoreEl);
+                controls.appendChild(btnGroup);
+                row.appendChild(nameEl);
+                row.appendChild(controls);
+                memberList.appendChild(row);
             });
 
-            const actions = document.createElement('div');
-            actions.className = 'group-actions-row';
-
-            [
-                { delta: 1, label: '➕ +1 กลุ่ม' },
-                { delta: -1, label: '➖ -1 กลุ่ม' },
-                { delta: 5, label: '⭐ +5 กลุ่ม' }
-            ].forEach(item => {
-                const btn = document.createElement('button');
-                btn.className = 'm3-btn m3-btn-tonal m3-btn-sm';
-                btn.textContent = item.label;
-                btn.addEventListener('click', () => addScoreToGroup(gi, item.delta));
-                actions.appendChild(btn);
-            });
+            const footer = document.createElement('div');
+            footer.className = 'group-card-footer';
 
             const randBtn = document.createElement('button');
-            randBtn.className = 'm3-btn m3-btn-tertiary m3-btn-sm';
+            randBtn.className = 'm3-btn m3-btn-tonal m3-btn-sm';
             randBtn.textContent = '🎲 สุ่มชื่อในกลุ่มนี้';
             randBtn.addEventListener('click', () => {
                 if (group && group.length) {
                     const randName = group[Math.floor(Math.random() * group.length)];
+                    const pickedMember = members.find(m => m.name === randName);
                     showInfoDialog({
                         title: `🎲 สุ่มชื่อจากกลุ่มที่ ${gi + 1}`,
                         highlightText: randName,
-                        message: `คะแนนบุคคลปัจจุบัน: ${personScores[randName] || 0} คะแนน`
+                        message: `คะแนนบุคคลปัจจุบัน: ${personScores[randName] || 0} คะแนน`,
+                        imageUrl: pickedMember && pickedMember.image ? pickedMember.image : null
                     });
                 }
             });
-            actions.appendChild(randBtn);
+            footer.appendChild(randBtn);
 
             card.appendChild(header);
+            card.appendChild(groupScorePanel);
             card.appendChild(memberList);
-            card.appendChild(actions);
+            card.appendChild(footer);
             container.appendChild(card);
         });
     }
@@ -1484,6 +1996,108 @@
         });
     }
 
+    // ---- Save As / Open File ----
+    async function saveAsFile() {
+        const payload = {
+            app: 'wheel-scoring-material-you',
+            version: '2.5.0',
+            exportedAt: new Date().toISOString(),
+            members,
+            personScores,
+            groupScores,
+            currentGroups,
+            groupCount: parseInt(document.getElementById('groupCount').value, 10) || 3,
+            lastResult: document.getElementById('wheelResultName').textContent || '-'
+        };
+        const jsonString = JSON.stringify(payload, null, 2);
+        const defaultName = `wheel-scores-${new Date().toISOString().slice(0, 10)}.json`;
+
+        if (typeof window.showSaveFilePicker === 'function') {
+            try {
+                const handle = await window.showSaveFilePicker({
+                    suggestedName: defaultName,
+                    types: [{
+                        description: 'JSON Data File',
+                        accept: { 'application/json': ['.json'] }
+                    }]
+                });
+                const writable = await handle.createWritable();
+                await writable.write(jsonString);
+                await writable.close();
+                showInfoDialog({
+                    title: '💾 บันทึกไฟล์สำเร็จ',
+                    message: `บันทึกข้อมูลสมาชิก ${members.length} คน และกลุ่ม ${currentGroups.length} กลุ่มเรียบร้อยแล้ว`
+                });
+                return;
+            } catch (err) {
+                if (err && err.name === 'AbortError') return;
+                // Fall back to standard blob download if picker is blocked (e.g. inside iframe)
+            }
+        }
+
+        const blob = new Blob([jsonString], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = defaultName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function openDataFile(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+            try {
+                const data = JSON.parse(String(reader.result || '{}'));
+                if (!data || !Array.isArray(data.members)) {
+                    throw new Error('Invalid format');
+                }
+
+                members = data.members
+                    .filter(m => m && typeof m.name === 'string' && m.name.trim() !== '')
+                    .map(m => ({
+                        name: m.name.trim(),
+                        locked: Boolean(m.locked),
+                        image: (typeof m.image === 'string' && m.image.startsWith('data:image/')) ? m.image : null
+                    }));
+
+                personScores = (data.personScores && typeof data.personScores === 'object') ? { ...data.personScores } : {};
+                members.forEach(m => {
+                    if (typeof personScores[m.name] !== 'number') personScores[m.name] = 0;
+                });
+
+                groupScores = (data.groupScores && typeof data.groupScores === 'object') ? { ...data.groupScores } : {};
+                currentGroups = Array.isArray(data.currentGroups)
+                    ? data.currentGroups.filter(g => Array.isArray(g) && g.length > 0)
+                    : [];
+
+                if (data.groupCount && Number.isInteger(data.groupCount)) {
+                    document.getElementById('groupCount').value = Math.min(10, Math.max(1, data.groupCount));
+                }
+                if (typeof data.lastResult === 'string') {
+                    const lastMember = members.find(m => m.name === data.lastResult);
+                    updateResultDisplay(data.lastResult, lastMember ? lastMember.image : null);
+                }
+
+                saveData();
+                refreshAllUI();
+                showInfoDialog({
+                    title: '📂 เปิดไฟล์สำเร็จ',
+                    message: `โหลดข้อมูลสมาชิก ${members.length} คน และกลุ่ม ${currentGroups.length} กลุ่มเรียบร้อยแล้ว`
+                });
+            } catch (e) {
+                showInfoDialog({
+                    title: '⚠️ เปิดไฟล์ไม่สำเร็จ',
+                    message: 'ไฟล์ที่เลือกไม่ใช่รูปแบบ JSON ของระบบวงล้อสุ่มที่ถูกต้อง'
+                });
+            }
+        };
+        reader.readAsText(file, 'utf-8');
+    }
+
     // ---- Event Bindings ----
     function bindEvents() {
         const nameInput = document.getElementById('nameInput');
@@ -1503,6 +2117,64 @@
         canvas?.addEventListener('click', spinMain);
         document.getElementById('randomGroupBtn')?.addEventListener('click', randomGrouping);
         document.getElementById('resetAllScoresBtn')?.addEventListener('click', resetAllScores);
+
+        const openFileInput = document.getElementById('openFileInput');
+        document.getElementById('saveAsBtn')?.addEventListener('click', saveAsFile);
+        document.getElementById('openFileBtn')?.addEventListener('click', () => {
+            if (openFileInput) {
+                openFileInput.value = '';
+                openFileInput.click();
+            }
+        });
+        openFileInput?.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (file) openDataFile(file);
+        });
+
+        const newMemberImageInput = document.getElementById('newMemberImageInput');
+        document.getElementById('pickNewImageBtn')?.addEventListener('click', () => {
+            if (newMemberImageInput) {
+                newMemberImageInput.value = '';
+                newMemberImageInput.click();
+            }
+        });
+        newMemberImageInput?.addEventListener('change', async (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            try {
+                const compressed = await compressImageFile(file);
+                setPendingImage(compressed);
+            } catch (err) {
+                showInfoDialog({
+                    title: '⚠️ ไม่สามารถโหลดรูปภาพได้',
+                    message: 'กรุณาเลือกไฟล์รูปภาพที่ถูกต้อง (.png, .jpg, .webp)'
+                });
+            }
+        });
+        document.getElementById('clearPendingImageBtn')?.addEventListener('click', () => setPendingImage(null));
+
+        const editMemberImageInput = document.getElementById('editMemberImageInput');
+        editMemberImageInput?.addEventListener('change', async (e) => {
+            const file = e.target.files && e.target.files[0];
+            const targetName = editingMemberName;
+            editingMemberName = null;
+            if (!file || !targetName) return;
+            try {
+                const compressed = await compressImageFile(file);
+                const member = members.find(m => m.name === targetName);
+                if (member) {
+                    member.image = compressed;
+                    saveData();
+                    refreshAllUI();
+                }
+            } catch (err) {
+                showInfoDialog({
+                    title: '⚠️ ไม่สามารถโหลดรูปภาพได้',
+                    message: 'กรุณาเลือกไฟล์รูปภาพที่ถูกต้อง (.png, .jpg, .webp)'
+                });
+            }
+        });
+
         window.addEventListener('resize', () => drawWheel());
     }
 
