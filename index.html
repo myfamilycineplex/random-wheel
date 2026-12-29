@@ -1166,6 +1166,7 @@
             </div>
             <div class="wheel-controls-panel">
                 <button id="spinBtnMain" class="spin-fab">🌀 หมุนวงล้อ</button>
+                <button id="shuffleNamesBtn" class="m3-btn m3-btn-tonal" type="button">🔀 สุ่มลำดับบนวงล้อ</button>
                 <div class="lock-info-pill">
                     <span>🔒 คนที่สุ่มได้จะถูกล็อคทันที<br>ไม่โดนซ้ำจนกว่าจะรีเซ็ต</span>
                 </div>
@@ -1198,8 +1199,8 @@
             </div>
             <div id="simpleNameList" class="name-list-scroll"></div>
             <div class="names-footer-actions">
-                <button id="resetLockOnlyBtn" class="m3-btn m3-btn-tonal">🔓 รีเซ็ต Lock ทั้งหมด</button>
-                <button id="clearAllNamesBtn" class="m3-btn m3-btn-error-tonal">🗑️ ล้างชื่อทั้งหมด</button>
+                <button id="resetLockOnlyBtn" class="m3-btn m3-btn-tonal" type="button">🔓 รีเซ็ต Lock ทั้งหมด</button>
+                <button id="clearAllNamesBtn" class="m3-btn m3-btn-error-tonal" type="button">🗑️ ล้างชื่อทั้งหมด</button>
             </div>
         </div>
     </section>
@@ -1563,6 +1564,23 @@
         saveData();
         refreshAllUI();
         return true;
+    }
+
+    function shuffleMembers() {
+        if (spinning) return;
+        if (members.length < 2) {
+            showInfoDialog({
+                title: 'ℹ️ สมาชิกไม่เพียงพอ',
+                message: 'ต้องมีชื่อสมาชิกอย่างน้อย 2 คนจึงจะสุ่มสลับลำดับได้'
+            });
+            return;
+        }
+        for (let i = members.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [members[i], members[j]] = [members[j], members[i]];
+        }
+        saveData();
+        refreshAllUI();
     }
 
     function resetAllLocks() {
@@ -2151,6 +2169,7 @@
             }
         });
 
+        document.getElementById('shuffleNamesBtn')?.addEventListener('click', shuffleMembers);
         document.getElementById('resetLockOnlyBtn')?.addEventListener('click', resetAllLocks);
         document.getElementById('clearAllNamesBtn')?.addEventListener('click', clearAllNames);
         document.getElementById('spinBtnMain')?.addEventListener('click', spinMain);
