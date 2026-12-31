@@ -747,6 +747,13 @@
             display: flex;
             flex-direction: column;
             box-shadow: 0 2px 10px rgba(0, 32, 28, 0.04);
+            transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+        }
+
+        .group-card.is-drop-target {
+            border: 2px dashed var(--md-primary);
+            box-shadow: 0 0 0 4px rgba(0, 106, 96, 0.14);
+            background-color: var(--md-surface-container-low);
         }
 
         .group-card-header {
@@ -767,6 +774,46 @@
             display: flex;
             align-items: center;
             gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .group-edit-btn {
+            appearance: none;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: var(--md-surface-container-high);
+            color: var(--md-on-surface-variant);
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.15s, transform 0.12s;
+        }
+
+        .group-edit-btn:hover {
+            background-color: var(--md-secondary-container);
+            color: var(--md-on-secondary-container);
+        }
+
+        .group-edit-btn:active {
+            transform: scale(0.92);
+        }
+
+        .group-name-input {
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--md-on-surface);
+            background-color: var(--md-surface-container-lowest);
+            border: 1.5px solid var(--md-primary);
+            border-radius: var(--md-radius-pill);
+            padding: 4px 12px;
+            width: 170px;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0, 106, 96, 0.14);
         }
 
         .group-count-sub {
@@ -879,11 +926,36 @@
             align-items: center;
             justify-content: space-between;
             gap: 12px;
-            transition: background-color 0.15s;
+            transition: background-color 0.15s, opacity 0.15s, transform 0.15s;
+            cursor: grab;
         }
 
         .member-row:hover {
             background-color: var(--md-surface-container);
+        }
+
+        .member-row.is-dragging {
+            opacity: 0.48;
+            transform: scale(0.98);
+            cursor: grabbing;
+        }
+
+        .member-name-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .drag-handle {
+            color: var(--md-outline);
+            font-size: 1rem;
+            line-height: 1;
+            cursor: grab;
+            user-select: none;
+            touch-action: none;
+            padding: 4px 2px;
+            flex-shrink: 0;
         }
 
         .member-name {
@@ -891,6 +963,17 @@
             font-size: 1rem;
             color: var(--md-on-surface);
             word-break: break-word;
+        }
+
+        .group-empty-drop {
+            padding: 20px 14px;
+            text-align: center;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--md-on-surface-variant);
+            border: 1.5px dashed var(--md-outline-variant);
+            border-radius: var(--md-radius-md);
+            background-color: var(--md-surface-container-low);
         }
 
         .member-controls {
@@ -1213,6 +1296,7 @@
                 <input type="number" id="groupCount" class="m3-input" value="3" min="1" max="10" step="1">
             </div>
             <button id="randomGroupBtn" class="m3-btn m3-btn-filled">✨ สุ่มจัดกลุ่มใหม่</button>
+            <button id="manualGroupBtn" class="m3-btn m3-btn-tonal" type="button">✋ จัดกลุ่มเอง</button>
             <button id="resetAllScoresBtn" class="m3-btn m3-btn-outlined">🔄 รีเซ็ตคะแนนทั้งหมด</button>
         </div>
 
@@ -1233,7 +1317,13 @@
     let members = [];              // { name, locked, image? }
     let personScores = {};         // คะแนนบุคคล { name: number }
     let groupScores = {};          // คะแนนกลุ่ม (key: group index) คะแนนเป็นอิสระ
+    let groupNames = {};           // ชื่อกลุ่มกำหนดเอง { groupIndex: string }
     let currentGroups = [];        // array of arrays (ชื่อ)
+
+    function getGroupDisplayName(gi) {
+        const custom = groupNames[gi];
+        return (typeof custom === 'string' && custom.trim() !== '') ? custom.trim() : `กลุ่มที่ ${gi + 1}`;
+    }
 
     // Image state & cache
     const imageCache = {};
@@ -1333,16 +1423,18 @@
             localStorage.setItem('wheelMembersV6', JSON.stringify(members));
             localStorage.setItem('personScoresV6', JSON.stringify(personScores));
             localStorage.setItem('groupScoresV6', JSON.stringify(groupScores));
+            localStorage.setItem('groupNamesV6', JSON.stringify(groupNames));
             localStorage.setItem('currentGroupsV6', JSON.stringify(currentGroups));
         } catch (e) { /* ignore in restricted storage */ }
     }
 
     function loadData() {
-        let savedMembers = null, savedPersonScores = null, savedGroupScores = null, savedGroups = null;
+        let savedMembers = null, savedPersonScores = null, savedGroupScores = null, savedGroupNames = null, savedGroups = null;
         try {
             savedMembers = localStorage.getItem('wheelMembersV6');
             savedPersonScores = localStorage.getItem('personScoresV6');
             savedGroupScores = localStorage.getItem('groupScoresV6');
+            savedGroupNames = localStorage.getItem('groupNamesV6');
             savedGroups = localStorage.getItem('currentGroupsV6');
         } catch (e) { /* ignore */ }
 
@@ -1369,6 +1461,12 @@
             groupScores = JSON.parse(savedGroupScores);
         } else {
             groupScores = {};
+        }
+
+        if (savedGroupNames) {
+            groupNames = JSON.parse(savedGroupNames);
+        } else {
+            groupNames = {};
         }
 
         if (savedGroups) {
@@ -1901,6 +1999,43 @@
         renderGroupsAndScores();
     }
 
+    function manualGrouping() {
+        const groupCount = parseInt(document.getElementById('groupCount').value, 10);
+        if (isNaN(groupCount) || groupCount < 1) return;
+        const activeNames = members.map(m => m.name);
+        if (activeNames.length === 0) {
+            showInfoDialog({
+                title: 'ไม่มีชื่อในระบบ',
+                message: 'กรุณาเพิ่มชื่อสมาชิกก่อนจัดกลุ่ม'
+            });
+            return;
+        }
+
+        const groups = Array.from({ length: groupCount }, () => []);
+        groups[0] = [...activeNames];
+
+        currentGroups = groups;
+        groupScores = {};
+        for (let i = 0; i < currentGroups.length; i++) {
+            groupScores[i] = 0;
+        }
+        saveData();
+        renderGroupsAndScores();
+    }
+
+    let draggedMember = null;
+
+    function moveMemberBetweenGroups(name, fromGi, toGi) {
+        if (fromGi === toGi) return;
+        if (!currentGroups[fromGi] || !currentGroups[toGi]) return;
+        const idx = currentGroups[fromGi].indexOf(name);
+        if (idx === -1) return;
+        currentGroups[fromGi].splice(idx, 1);
+        currentGroups[toGi].push(name);
+        saveData();
+        renderGroupsAndScores();
+    }
+
     function addScoreToPerson(name, delta) {
         if (personScores[name] !== undefined) personScores[name] = (personScores[name] || 0) + delta;
         else personScores[name] = delta;
@@ -1927,17 +2062,77 @@
         container.innerHTML = '';
         currentGroups.forEach((group, gi) => {
             const groupScore = groupScores[gi] || 0;
+            const groupTitle = getGroupDisplayName(gi);
             const card = document.createElement('div');
             card.className = 'group-card';
 
             const header = document.createElement('div');
             header.className = 'group-card-header';
-            header.innerHTML = `
-                <div class="group-title-text">
-                    <span>📌 กลุ่มที่ ${gi + 1}</span>
-                </div>
-                <span class="group-count-sub">${group.length} คน</span>
-            `;
+
+            const titleWrap = document.createElement('div');
+            titleWrap.className = 'group-title-text';
+
+            const titleLabel = document.createElement('span');
+            titleLabel.textContent = `📌 ${groupTitle}`;
+
+            const editBtn = document.createElement('button');
+            editBtn.className = 'group-edit-btn';
+            editBtn.type = 'button';
+            editBtn.title = 'เปลี่ยนชื่อกลุ่ม';
+            editBtn.setAttribute('aria-label', `เปลี่ยนชื่อ ${groupTitle}`);
+            editBtn.textContent = '✏️';
+
+            const startEditGroupName = () => {
+                titleWrap.innerHTML = '';
+                const pin = document.createElement('span');
+                pin.textContent = '📌';
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.className = 'group-name-input';
+                input.value = groupTitle;
+                input.placeholder = `กลุ่มที่ ${gi + 1}`;
+
+                const saveEdit = () => {
+                    const val = input.value.trim();
+                    if (val && val !== `กลุ่มที่ ${gi + 1}`) {
+                        groupNames[gi] = val;
+                    } else {
+                        delete groupNames[gi];
+                    }
+                    saveData();
+                    renderGroupsAndScores();
+                };
+
+                input.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        saveEdit();
+                    } else if (e.key === 'Escape') {
+                        renderGroupsAndScores();
+                    }
+                });
+                input.addEventListener('blur', saveEdit);
+
+                titleWrap.appendChild(pin);
+                titleWrap.appendChild(input);
+                input.focus();
+                input.select();
+            };
+
+            editBtn.addEventListener('click', startEditGroupName);
+            titleLabel.style.cursor = 'pointer';
+            titleLabel.title = 'คลิกเพื่อเปลี่ยนชื่อกลุ่ม';
+            titleLabel.addEventListener('click', startEditGroupName);
+
+            titleWrap.appendChild(titleLabel);
+            titleWrap.appendChild(editBtn);
+
+            const countBadge = document.createElement('span');
+            countBadge.className = 'group-count-sub';
+            countBadge.textContent = `${group.length} คน`;
+
+            header.appendChild(titleWrap);
+            header.appendChild(countBadge);
 
             const groupScorePanel = document.createElement('div');
             groupScorePanel.className = 'group-score-panel';
@@ -1969,14 +2164,85 @@
             const memberList = document.createElement('div');
             memberList.className = 'member-list';
 
+            if (group.length === 0) {
+                const emptyDrop = document.createElement('div');
+                emptyDrop.className = 'group-empty-drop';
+                emptyDrop.textContent = 'ลากชื่อสมาชิกมาวางที่นี่';
+                memberList.appendChild(emptyDrop);
+            }
+
             group.forEach(name => {
                 const personScore = personScores[name] || 0;
                 const row = document.createElement('div');
                 row.className = 'member-row';
+                row.draggable = true;
+
+                row.addEventListener('dragstart', (e) => {
+                    draggedMember = { name, fromGi: gi };
+                    row.classList.add('is-dragging');
+                    if (e.dataTransfer) {
+                        e.dataTransfer.effectAllowed = 'move';
+                        e.dataTransfer.setData('text/plain', name);
+                    }
+                });
+
+                row.addEventListener('dragend', () => {
+                    draggedMember = null;
+                    row.classList.remove('is-dragging');
+                    document.querySelectorAll('.group-card.is-drop-target').forEach(c => c.classList.remove('is-drop-target'));
+                });
+
+                const nameWrap = document.createElement('div');
+                nameWrap.className = 'member-name-wrap';
+
+                const handle = document.createElement('span');
+                handle.className = 'drag-handle';
+                handle.title = 'ลากเพื่อย้ายกลุ่ม';
+                handle.textContent = '⠿';
+
+                // Touch drag support for mobile/tablet
+                handle.addEventListener('touchstart', () => {
+                    draggedMember = { name, fromGi: gi };
+                    row.classList.add('is-dragging');
+                }, { passive: true });
+
+                handle.addEventListener('touchmove', (e) => {
+                    if (!draggedMember) return;
+                    e.preventDefault();
+                    const touch = e.touches[0];
+                    const el = document.elementFromPoint(touch.clientX, touch.clientY);
+                    const targetCard = el ? el.closest('.group-card') : null;
+                    document.querySelectorAll('.group-card.is-drop-target').forEach(c => {
+                        if (c !== targetCard) c.classList.remove('is-drop-target');
+                    });
+                    if (targetCard && Number(targetCard.dataset.groupIndex) !== gi) {
+                        targetCard.classList.add('is-drop-target');
+                    }
+                }, { passive: false });
+
+                handle.addEventListener('touchend', (e) => {
+                    row.classList.remove('is-dragging');
+                    document.querySelectorAll('.group-card.is-drop-target').forEach(c => c.classList.remove('is-drop-target'));
+                    if (!draggedMember) return;
+                    const touch = e.changedTouches[0];
+                    const el = document.elementFromPoint(touch.clientX, touch.clientY);
+                    const targetCard = el ? el.closest('.group-card') : null;
+                    const info = draggedMember;
+                    draggedMember = null;
+                    if (targetCard) {
+                        const toGi = Number(targetCard.dataset.groupIndex);
+                        if (!Number.isNaN(toGi) && toGi !== info.fromGi) {
+                            moveMemberBetweenGroups(info.name, info.fromGi, toGi);
+                        }
+                    }
+                });
 
                 const nameEl = document.createElement('span');
                 nameEl.className = 'member-name';
                 nameEl.textContent = name;
+
+                nameWrap.appendChild(handle);
+                nameWrap.appendChild(nameEl);
 
                 const controls = document.createElement('div');
                 controls.className = 'member-controls';
@@ -2004,9 +2270,31 @@
 
                 controls.appendChild(scoreEl);
                 controls.appendChild(btnGroup);
-                row.appendChild(nameEl);
+                row.appendChild(nameWrap);
                 row.appendChild(controls);
                 memberList.appendChild(row);
+            });
+
+            card.dataset.groupIndex = String(gi);
+            card.addEventListener('dragover', (e) => {
+                if (!draggedMember || draggedMember.fromGi === gi) return;
+                e.preventDefault();
+                if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+                card.classList.add('is-drop-target');
+            });
+            card.addEventListener('dragleave', (e) => {
+                if (!card.contains(e.relatedTarget)) {
+                    card.classList.remove('is-drop-target');
+                }
+            });
+            card.addEventListener('drop', (e) => {
+                e.preventDefault();
+                card.classList.remove('is-drop-target');
+                if (draggedMember && draggedMember.fromGi !== gi) {
+                    const { name, fromGi } = draggedMember;
+                    draggedMember = null;
+                    moveMemberBetweenGroups(name, fromGi, gi);
+                }
             });
 
             const footer = document.createElement('div');
@@ -2020,7 +2308,7 @@
                     const randName = group[Math.floor(Math.random() * group.length)];
                     const pickedMember = members.find(m => m.name === randName);
                     showInfoDialog({
-                        title: `🎲 สุ่มชื่อจากกลุ่มที่ ${gi + 1}`,
+                        title: `🎲 สุ่มชื่อจาก ${groupTitle}`,
                         highlightText: randName,
                         message: `คะแนนบุคคลปัจจุบัน: ${personScores[randName] || 0} คะแนน`,
                         imageUrl: pickedMember && pickedMember.image ? pickedMember.image : null
@@ -2063,6 +2351,7 @@
             members,
             personScores,
             groupScores,
+            groupNames,
             currentGroups,
             groupCount: parseInt(document.getElementById('groupCount').value, 10) || 3,
             lastResult: document.getElementById('wheelResultName').textContent || '-'
@@ -2128,6 +2417,7 @@
                 });
 
                 groupScores = (data.groupScores && typeof data.groupScores === 'object') ? { ...data.groupScores } : {};
+                groupNames = (data.groupNames && typeof data.groupNames === 'object') ? { ...data.groupNames } : {};
                 currentGroups = Array.isArray(data.currentGroups)
                     ? data.currentGroups.filter(g => Array.isArray(g) && g.length > 0)
                     : [];
@@ -2175,6 +2465,7 @@
         document.getElementById('spinBtnMain')?.addEventListener('click', spinMain);
         canvas?.addEventListener('click', spinMain);
         document.getElementById('randomGroupBtn')?.addEventListener('click', randomGrouping);
+        document.getElementById('manualGroupBtn')?.addEventListener('click', manualGrouping);
         document.getElementById('resetAllScoresBtn')?.addEventListener('click', resetAllScores);
 
         const openFileInput = document.getElementById('openFileInput');
